@@ -3,30 +3,29 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malvya Super</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f2f7f3;color:#222}
 header{background:#087b45;color:white;padding:22px 16px}
 header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0}
+header p{margin:8px 0}
 .container{padding:15px;max-width:650px;margin:auto}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-button{border:0;border-radius:9px;padding:12px;background:#087b45;color:white;font-size:15px;cursor:pointer}
+button{border:0;border-radius:9px;padding:12px;background:#087b45;color:white;font-size:15px}
 .tabs button{flex:1}
 .card{background:white;padding:17px;border-radius:13px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
-h2{font-size:20px;margin:5px 0 14px}
-h3{margin:5px 0 10px}
+h2{font-size:20px}
+h3{color:#087b45}
 input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:white}
 label{font-weight:bold;font-size:14px}
 .primary{width:100%;background:#087b45}
-.product{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
+.product{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}
 .hidden{display:none}
 .green{color:#087b45}
-.small{font-size:13px;color:#666}
-.order{border-bottom:1px solid #ddd;padding:12px 0}
-footer{text-align:center;padding:20px;color:#777;font-size:13px}
+.bill{background:#e8f5ec;padding:14px;border-radius:9px;margin:12px 0}
+footer{text-align:center;padding:20px;color:#777}
 </style>
 </head>
 <body>
@@ -38,7 +37,6 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </header>
 
 <div class="container">
-
 <div class="tabs">
 <button onclick="showPage('home')">Home</button>
 <button onclick="showPage('order')">Order</button>
@@ -49,45 +47,67 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <section id="home">
 <div class="card">
 <h2>Welcome to Malvya Super!</h2>
-<p>आपका अपना दूध और डेयरी प्रोडक्ट डिलीवरी ऐप।</p>
-<h3 class="green">हमारे प्रोडक्ट</h3>
-<div class="product"><span>🥛 दूध</span><b>Fresh Milk</b></div>
-<div class="product"><span>🥣 दही</span><b>Fresh Curd</b></div>
-<div class="product"><span>🧀 पनीर</span><b>Fresh Paneer</b></div>
-<div class="product"><span>🧈 घी</span><b>Pure Ghee</b></div>
+<p>ताजा दूध और डेयरी प्रोडक्ट आपके घर तक।</p>
+<h3>🐃 भैंस का दूध</h3>
+<div class="product">Quality 5.0 <b>₹80/L</b></div>
+<div class="product">Quality 4.8 <b>₹75/L</b></div>
+<div class="product">Quality 4.5 <b>₹73/L</b></div>
+<h3>🐄 गाय का दूध</h3>
+<div class="product">Quality 5.0 <b>₹65/L</b></div>
+<div class="product">Quality 4.8 <b>₹60/L</b></div>
+<div class="product">Quality 4.5 <b>₹57/L</b></div>
+<h3>अन्य प्रोडक्ट</h3>
+<div class="product">🥣 दही <b>₹85/kg</b></div>
+<div class="product">🧀 पनीर <b>₹325/kg</b></div>
+<div class="product">🧈 घी <b>₹655/L</b></div>
 <button class="primary" onclick="showPage('order')">अभी ऑर्डर करें</button>
 </div>
-
 <div class="card">
 <h3>🚚 Delivery Timing</h3>
-<p>सुबह बुकिंग: शाम 6 से 8 बजे</p>
+<p>सुबह बुकिंग: उसी दिन शाम 6 से 8 बजे</p>
 <p>शाम बुकिंग: अगले दिन सुबह 8 से 10 बजे</p>
 </div>
 </section>
 
 <section id="order" class="hidden">
 <div class="card">
-<h2>Place Your Order</h2>
+<h2>📦 अपना ऑर्डर बुक करें</h2>
 <label>आपका नाम</label>
-<input id="name" placeholder="अपना नाम लिखें">
+<input id="name" placeholder="अपना नाम">
 <label>मोबाइल नंबर</label>
 <input id="phone" type="tel" maxlength="10" placeholder="10 अंकों का नंबर">
 <label>पूरा पता</label>
-<input id="address" placeholder="मकान नंबर, मोहल्ला">
-<label>प्रोडक्ट चुनें</label>
-<select id="product">
-<option value="Milk">दूध</option>
-<option value="Curd">दही</option>
-<option value="Paneer">पनीर</option>
-<option value="Ghee">घी</option>
+<input id="address" placeholder="घर का पूरा पता">
+
+<label>प्रोडक्ट और क्वालिटी चुनें</label>
+<select id="product" onchange="calculate()">
+<option value="Buffalo Milk - Quality 5.0|80|लीटर">भैंस दूध - Quality 5.0 ₹80/L</option>
+<option value="Buffalo Milk - Quality 4.8|75|लीटर">भैंस दूध - Quality 4.8 ₹75/L</option>
+<option value="Buffalo Milk - Quality 4.5|73|लीटर">भैंस दूध - Quality 4.5 ₹73/L</option>
+<option value="Cow Milk - Quality 5.0|65|लीटर">गाय दूध - Quality 5.0 ₹65/L</option>
+<option value="Cow Milk - Quality 4.8|60|लीटर">गाय दूध - Quality 4.8 ₹60/L</option>
+<option value="Cow Milk - Quality 4.5|57|लीटर">गाय दूध - Quality 4.5 ₹57/L</option>
+<option value="Curd|85|किलो">दही ₹85/kg</option>
+<option value="Paneer|325|किलो">पनीर ₹325/kg</option>
+<option value="Ghee|655|लीटर">घी ₹655/L</option>
 </select>
-<label>मात्रा</label>
-<input id="qty" type="number" min="1" value="1">
+
+<label>मात्रा चुनें</label>
+<input id="qty" type="number" min="1" value="1" oninput="calculate()">
+
+<div class="bill">
+<h3>आपका बिल</h3>
+<p>कीमत: ₹<span id="rate">80</span></p>
+<p>मात्रा: <span id="unitQty">1</span> <span id="unit">लीटर</span></p>
+<h2 class="green">कुल: ₹<span id="total">80</span></h2>
+</div>
+
 <label>पेमेंट का तरीका</label>
 <select id="payment">
 <option>Cash on Delivery</option>
 <option>UPI - Payment Pending</option>
 </select>
+
 <button class="primary" onclick="placeOrder()">ऑर्डर बुक करें</button>
 <p id="orderMsg" class="green"></p>
 </div>
@@ -96,23 +116,39 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <section id="subscription" class="hidden">
 <div class="card">
 <h2>Milk Subscription</h2>
-<p>अपनी सुविधा के अनुसार प्लान चुनें।</p>
 <label>आपका नाम</label>
 <input id="subName" placeholder="नाम">
 <label>मोबाइल नंबर</label>
 <input id="subPhone" maxlength="10" placeholder="मोबाइल नंबर">
 <label>पता</label>
 <input id="subAddress" placeholder="पूरा पता">
-<label>दूध प्रतिदिन (लीटर)</label>
+<label>दूध का प्रकार</label>
+<select id="subProduct">
+<option>भैंस का दूध</option>
+<option>गाय का दूध</option>
+</select>
+<label>दूध की क्वालिटी</label>
+<select id="subQuality">
+<option value="80">भैंस 5.0 - ₹80/L</option>
+<option value="75">भैंस 4.8 - ₹75/L</option>
+<option value="73">भैंस 4.5 - ₹73/L</option>
+<option value="65">गाय 5.0 - ₹65/L</option>
+<option value="60">गाय 4.8 - ₹60/L</option>
+<option value="57">गाय 4.5 - ₹57/L</option>
+</select>
+<label>प्रतिदिन लीटर</label>
 <input id="subQty" type="number" min="1" value="1">
-<label>सब्सक्रिप्शन प्लान</label>
-<select id="days">
+<label>प्लान</label>
+<select id="days" onchange="subCalculate()">
 <option value="7">7 दिन</option>
 <option value="30">30 दिन</option>
 </select>
+<div class="bill">
+<h3>सब्सक्रिप्शन का कुल पैसा</h3>
+<h2 class="green">₹<span id="subTotal">560</span></h2>
+</div>
 <button class="primary" onclick="subscribe()">सब्सक्रिप्शन बुक करें</button>
 <p id="subMsg" class="green"></p>
-<p class="small">पेमेंट की पुष्टि Admin द्वारा की जाएगी।</p>
 </div>
 </section>
 
@@ -122,18 +158,17 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <input id="pin" type="password" placeholder="Admin PIN">
 <button class="primary" onclick="login()">Login</button>
 <div id="adminData" class="hidden">
-<h3>📦 All Orders</h3>
+<h3>📦 Orders</h3>
 <div id="orders"></div>
 <h3>📅 Subscriptions</h3>
 <div id="subs"></div>
-<button onclick="logout()" style="background:#555">Logout</button>
+<button onclick="logout()">Logout</button>
 </div>
 </div>
 </section>
-
 </div>
 
-<footer>© 2026 Malvya Super | Freshness Delivered Daily</footer>
+<footer>© 2026 Malvya Super</footer>
 
 <script>
 function showPage(page){
@@ -146,43 +181,53 @@ document.getElementById(page).classList.remove('hidden');
 function getData(key){
 return JSON.parse(localStorage.getItem(key)||'[]');
 }
-
 function saveData(key,data){
 localStorage.setItem(key,JSON.stringify(data));
 }
 
+function calculate(){
+let p=document.getElementById('product').value.split('|');
+let q=Math.max(1,Number(document.getElementById('qty').value)||1);
+document.getElementById('rate').innerText=p[1];
+document.getElementById('unit').innerText=p[2];
+document.getElementById('unitQty').innerText=q;
+document.getElementById('total').innerText=Number(p[1])*q;
+}
+
 function deliveryTime(){
-let h=new Date().getHours();
-return h<12
-?'आज शाम 6 बजे से 8 बजे'
-:'कल सुबह 8 बजे से 10 बजे';
+return new Date().getHours()<12?
+'आज शाम 6 से 8 बजे':'कल सुबह 8 से 10 बजे';
 }
 
 function placeOrder(){
 let name=document.getElementById('name').value.trim();
 let phone=document.getElementById('phone').value.trim();
 let address=document.getElementById('address').value.trim();
-let product=document.getElementById('product').value;
+let p=document.getElementById('product').value.split('|');
 let qty=Number(document.getElementById('qty').value);
-let payment=document.getElementById('payment').value;
-
 if(!name||!/^[0-9]{10}$/.test(phone)||!address||qty<1){
-alert('सभी जानकारी सही भरें।');
-return;
+alert('सभी जानकारी सही भरें');return;
 }
-
 let data=getData('malvyaOrders');
 data.push({
-name,phone,address,product,qty,payment,
-delivery:deliveryTime(),
-status:'New Order',
-date:new Date().toLocaleString('hi-IN')
+name,phone,address,product:p[0],
+rate:Number(p[1]),qty,unit:p[2],
+total:Number(p[1])*qty,
+payment:document.getElementById('payment').value,
+delivery:deliveryTime(),status:'New Order'
 });
 saveData('malvyaOrders',data);
-
-document.getElementById('orderMsg').innerText=
-'ऑर्डर बुक हो गया! डिलीवरी: '+deliveryTime();
+document.getElementById('orderMsg').innerText='ऑर्डर बुक हुआ! कुल ₹'+Number(p[1])*qty;
 }
+
+function subCalculate(){
+let price=Number(document.getElementById('subQuality').value);
+let qty=Math.max(1,Number(document.getElementById('subQty').value)||1);
+let days=Number(document.getElementById('days').value);
+document.getElementById('subTotal').innerText=price*qty*days;
+}
+document.getElementById('subQty').addEventListener('input',subCalculate);
+document.getElementById('subQuality').addEventListener('change',subCalculate);
 
 function subscribe(){
 let name=document.getElementById('subName').value.trim();
@@ -190,64 +235,38 @@ let phone=document.getElementById('subPhone').value.trim();
 let address=document.getElementById('subAddress').value.trim();
 let qty=Number(document.getElementById('subQty').value);
 let days=Number(document.getElementById('days').value);
-
+let price=Number(document.getElementById('subQuality').value);
 if(!name||!/^[0-9]{10}$/.test(phone)||!address||qty<1){
-alert('सभी जानकारी सही भरें।');
-return;
+alert('सभी जानकारी सही भरें');return;
 }
-
 let data=getData('malvyaSubs');
 data.push({
 name,phone,address,qty,days,
-status:'Payment Pending',
-date:new Date().toLocaleString('hi-IN')
+product:document.getElementById('subProduct').value,
+price,total:price*qty*days,status:'Payment Pending'
 });
 saveData('malvyaSubs',data);
-
-document.getElementById('subMsg').innerText=
-days+' दिन का सब्सक्रिप्शन बुक हो गया। पेमेंट की पुष्टि बाकी है।';
+document.getElementById('subMsg').innerText='बुकिंग हुई। कुल ₹'+price*qty*days+'। पेमेंट बाकी है।';
 }
 
 function login(){
 if(document.getElementById('pin').value!=='2468'){
-alert('गलत Admin PIN');
-return;
+alert('गलत PIN');return;
 }
 document.getElementById('adminData').classList.remove('hidden');
-loadAdmin();
-}
-
-function loadAdmin(){
 let orders=getData('malvyaOrders');
 let subs=getData('malvyaSubs');
-
 document.getElementById('orders').innerHTML=
-orders.length?orders.map(o=>`
-<div class="order">
-<b>${o.name}</b> - ${o.phone}<br>
-${o.product} × ${o.qty}<br>
-${o.address}<br>
-Delivery: ${o.delivery}<br>
-Payment: ${o.payment}<br>
-Status: ${o.status}
-</div>`).join(''):'अभी कोई ऑर्डर नहीं है।';
-
+orders.map(o=>`<p>${o.name} | ${o.phone}<br>${o.product} × ${o.qty} ${o.unit}<br>कुल ₹${o.total}<br>${o.address}<br>${o.delivery}<br>${o.payment}</p>`).join('')||'अभी कोई ऑर्डर नहीं';
 document.getElementById('subs').innerHTML=
-subs.length?subs.map(s=>`
-<div class="order">
-<b>${s.name}</b> - ${s.phone}<br>
-${s.qty} लीटर प्रतिदिन<br>
-${s.days} दिन का प्लान<br>
-${s.address}<br>
-${s.status}
-</div>`).join(''):'अभी कोई सब्सक्रिप्शन नहीं है।';
+subs.map(s=>`<p>${s.name} | ${s.phone}<br>${s.product}<br>${s.qty} लीटर × ${s.days} दिन<br>कुल ₹${s.total}<br>${s.address}<br>${s.status}</p>`).join('')||'अभी कोई सब्सक्रिप्शन नहीं';
 }
-
 function logout(){
 document.getElementById('adminData').classList.add('hidden');
 document.getElementById('pin').value='';
 }
+calculate();
+subCalculate();
 </script>
-
 </body>
 </html>
