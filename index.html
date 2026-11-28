@@ -10,21 +10,19 @@
 body{margin:0;font-family:Arial;background:#f3f7f5;color:#222}
 header{background:#087b45;color:white;text-align:center;padding:20px}
 header h1{margin:0}
-header p{margin:7px 0 0}
 .container{max-width:700px;margin:auto;padding:14px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
 .tabs button{flex:1;min-width:90px;background:#087b45;color:white;border:0;padding:12px 7px;border-radius:8px}
 .card{background:white;padding:16px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #0001}
-h2{color:#087b45;font-size:21px}
-h3{color:#087b45}
+h2,h3{color:#087b45}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #bbb;border-radius:7px;font-size:16px}
-button.action{background:#087b45;color:white;border:0;border-radius:8px;padding:12px 16px;font-size:15px;width:100%;margin:5px 0}
+button.action{background:#087b45;color:white;border:0;border-radius:8px;padding:12px;font-size:15px;width:100%;margin:5px 0}
 button.secondary{background:#555}
-.price{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:9px 0}
+.price{border-bottom:1px solid #ddd;padding:10px 0}
 .small{font-size:13px;color:#666}
 .hidden{display:none}
 .success{color:green;font-weight:bold}
-.danger{color:#b00020}
+.pending{color:#b36b00;font-weight:bold}
 footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
@@ -36,6 +34,7 @@ footer{text-align:center;padding:20px;color:#666}
 </header>
 
 <div class="container">
+
 <div class="tabs">
 <button onclick="show('home')">Home</button>
 <button onclick="show('order')">Order</button>
@@ -54,7 +53,6 @@ footer{text-align:center;padding:20px;color:#666}
 <div class="card">
 <h2>आज के उत्पाद और रेट</h2>
 <div id="homePrices"></div>
-<p class="small">बाजार के अनुसार रेट बदल सकते हैं।</p>
 </div>
 <div class="card">
 <h2>आज की छूट</h2>
@@ -65,13 +63,13 @@ footer{text-align:center;padding:20px;color:#666}
 <section id="order" class="hidden">
 <div class="card">
 <h2>Customer Order</h2>
-<label>आपका नाम</label>
+<label>नाम</label>
 <input id="cName" placeholder="पूरा नाम">
 <label>मोबाइल नंबर</label>
 <input id="cPhone" type="tel" placeholder="मोबाइल नंबर">
 <label>पूरा पता</label>
 <textarea id="cAddress" placeholder="घर का पता"></textarea>
-<label>उत्पाद चुनें</label>
+<label>उत्पाद</label>
 <select id="product" onchange="calculateOrder()"></select>
 <label>मात्रा (लीटर / किलो)</label>
 <input id="qty" type="number" min="0.5" step="0.5" value="1" oninput="calculateOrder()">
@@ -99,7 +97,7 @@ footer{text-align:center;padding:20px;color:#666}
 <select id="subProduct" onchange="calculateSub()"></select>
 <label>प्रतिदिन मात्रा (लीटर)</label>
 <input id="subQty" type="number" min="0.5" step="0.5" value="1" oninput="calculateSub()">
-<label>Subscription अवधि</label>
+<label>अवधि</label>
 <select id="subDays" onchange="calculateSub()">
 <option value="7">7 दिन</option>
 <option value="30">30 दिन</option>
@@ -107,14 +105,13 @@ footer{text-align:center;padding:20px;color:#666}
 <div id="subBill" class="card"></div>
 <button class="action" onclick="placeSubscription()">Subscription बुक करें</button>
 <p id="subMsg"></p>
-<p class="small">यह डेमो बुकिंग है। वास्तविक अग्रिम भुगतान सुविधा बाद में जोड़ी जाएगी।</p>
+<p class="small">यह डेमो बुकिंग है। वास्तविक भुगतान सुविधा अभी उपलब्ध नहीं है।</p>
 </div>
 </section>
 
 <section id="seller" class="hidden">
 <div class="card">
 <h2>Seller Panel</h2>
-<p class="small">यह शुरुआती डेमो Seller Panel है।</p>
 <h3>Seller Registration</h3>
 <input id="sName" placeholder="Seller का नाम">
 <input id="sPhone" placeholder="मोबाइल नंबर">
@@ -127,11 +124,7 @@ footer{text-align:center;padding:20px;color:#666}
 <label>प्रतिदिन उपलब्ध दूध (लीटर)</label>
 <input id="sStock" type="number" min="0" placeholder="जैसे 50">
 <label>कमीशन भुगतान</label>
-<select id="sSettlement">
-<option>Daily</option>
-<option>Weekly</option>
-<option>Monthly</option>
-</select>
+<input value="Monthly (मासिक)" disabled>
 <button class="action" onclick="registerSeller()">Seller Register करें</button>
 <p id="sellerMsg"></p>
 </div>
@@ -141,9 +134,18 @@ footer{text-align:center;padding:20px;color:#666}
 <label>Seller चुनें</label>
 <select id="sellerSelect"></select>
 <label>आज वास्तव में बिका दूध (लीटर)</label>
-<input id="soldLitres" type="number" min="0" step="0.5" placeholder="जैसे 25">
+<input id="soldLitres" type="number" min="0.1" step="0.1" placeholder="जैसे 25">
 <button class="action" onclick="recordSale()">बिक्री दर्ज करें</button>
 <div id="sellerSummary"></div>
+</div>
+
+<div class="card">
+<h2>Monthly Commission Report</h2>
+<label>Seller चुनें</label>
+<select id="reportSeller" onchange="renderMonthlyReport()"></select>
+<label>महीना चुनें</label>
+<input type="month" id="reportMonth" onchange="renderMonthlyReport()">
+<div id="monthlyReport"></div>
 </div>
 </section>
 
@@ -152,13 +154,12 @@ footer{text-align:center;padding:20px;color:#666}
 <h2>Admin Login</h2>
 <input id="pin" type="password" placeholder="Admin PIN">
 <button class="action" onclick="login()">Login</button>
-<p class="small">Demo PIN: 2468 (यह सुरक्षित लॉगिन नहीं है।)</p>
+<p class="small">Demo PIN: 2468 — यह सुरक्षित लॉगिन नहीं है।</p>
 </div>
 
 <div id="adminData" class="hidden">
 <div class="card">
 <h2>Market Rate Control</h2>
-<p class="small">बाजार के अनुसार रेट बढ़ाएँ या घटाएँ।</p>
 <div id="rateEditor"></div>
 <button class="action" onclick="saveRates()">रेट अपडेट करें</button>
 </div>
@@ -185,6 +186,18 @@ footer{text-align:center;padding:20px;color:#666}
 <h2>Seller और Commission</h2>
 <div id="adminSellers"></div>
 </div>
+
+<div class="card">
+<h2>Monthly Payment Control</h2>
+<label>Seller चुनें</label>
+<select id="paySeller"></select>
+<label>महीना चुनें</label>
+<input type="month" id="payMonth">
+<div id="paymentReport"></div>
+<button class="action" onclick="markMonthPaid()">इस महीने का कमीशन Paid करें</button>
+<p id="paymentMsg"></p>
+</div>
+
 <button class="action secondary" onclick="logout()">Logout</button>
 </div>
 </section>
@@ -214,6 +227,9 @@ return v?JSON.parse(v):def;
 function saveData(key,value){
 localStorage.setItem(key,JSON.stringify(value));
 }
+function byId(id){return document.getElementById(id);}
+function money(n){return "₹"+Number(n||0).toFixed(2);}
+function safe(v){return v===undefined||v===null||v===""?"—":String(v);}
 
 let products=getData("malvyaProducts",defaultProducts);
 let orders=getData("malvyaOrders",[]);
@@ -221,168 +237,162 @@ let subs=getData("malvyaSubs",[]);
 let sellers=getData("malvyaSellers",[]);
 let sales=getData("malvyaSales",[]);
 let discount=Number(getData("malvyaDiscount",0));
+let monthlyPayments=getData("malvyaMonthlyPayments",{});
 
-function byId(id){return document.getElementById(id);}
-function money(n){return "₹"+Number(n||0).toFixed(2);}
-function safeText(v){return v===undefined||v===null||v===""?"—":String(v);}
-
+function currentMonth(){
+let d=new Date();
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+function monthName(key){
+if(!key)return "अज्ञात महीना";
+let [y,m]=key.split("-");
+let names=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+return names[Number(m)-1]+" "+y;
+}
+function saleMonth(s){
+if(s.monthKey)return s.monthKey;
+if(s.dateISO)return s.dateISO.slice(0,7);
+if(s.date){
+let match=String(s.date).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+if(match)return match[3]+"-"+match[2].padStart(2,"0");
+}
+return "unknown";
+}
 function show(id){
-document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.querySelectorAll("section").forEach(x=>x.classList.add("hidden"));
 byId(id).classList.remove("hidden");
 if(id==="home")renderHome();
 if(id==="order"){fillProducts();calculateOrder();}
 if(id==="subscription"){fillProducts();calculateSub();}
-if(id==="seller")renderSeller();
+if(id==="seller"){renderSeller();}
 }
-
 function renderHome(){
 byId("homePrices").innerHTML=products.map(p=>
-`<div class="price"><span>${p.name}</span><b>${money(p.price)} / ${p.unit}</b></div>`
+`<div class="price">${p.name}<br><b>${money(p.price)} / ${p.unit}</b></div>`
 ).join("");
 byId("homeDiscount").innerText=discount+"% Discount";
 }
-
 function fillProducts(){
 ["product","subProduct"].forEach(id=>{
-let el=byId(id);
-let old=el.value;
-el.innerHTML=products.map((p,i)=>
-`<option value="${i}">${p.name} - ${money(p.price)}</option>`
-).join("");
+let el=byId(id),old=el.value;
+el.innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ${money(p.price)}</option>`).join("");
 if(old!==""&&Number(old)<products.length)el.value=old;
 });
 }
-
-function getBill(index,qty){
-let p=products[index]||products[0];
-let total=p.price*qty;
+function billFor(index,qty){
+let p=products[index]||products[0],total=p.price*qty;
 let off=total*discount/100;
 return {p,total,off,final:total-off};
 }
-
 function calculateOrder(){
 let q=Math.max(0,Number(byId("qty").value)||0);
-let b=getBill(Number(byId("product").value)||0,q);
-byId("bill").innerHTML=
-`मूल कीमत: ${money(b.total)}<br>Discount: ${money(b.off)} (${discount}%)<hr><h3>कुल बिल: ${money(b.final)}</h3>`;
+let b=billFor(Number(byId("product").value)||0,q);
+byId("bill").innerHTML=`मूल कीमत: ${money(b.total)}<br>Discount: ${money(b.off)} (${discount}%)<hr><h3>कुल बिल: ${money(b.final)}</h3>`;
 }
-
 function placeOrder(){
-let name=byId("cName").value.trim();
-let phone=byId("cPhone").value.trim();
-let address=byId("cAddress").value.trim();
-let qty=Number(byId("qty").value);
-if(!name||!phone||!address||!qty||qty<=0){
-byId("orderMsg").innerText="कृपया सभी जानकारी सही भरें।";
-return;
-}
-let b=getBill(Number(byId("product").value),qty);
+let name=byId("cName").value.trim(),phone=byId("cPhone").value.trim();
+let address=byId("cAddress").value.trim(),qty=Number(byId("qty").value);
+if(!name||!phone||!address||qty<=0){byId("orderMsg").innerText="सभी जानकारी सही भरें।";return;}
+let b=billFor(Number(byId("product").value),qty);
 orders=getData("malvyaOrders",[]);
-orders.push({
-name,phone,address,product:b.p.name,qty,price:b.p.price,
-total:b.total,discount:b.off,final:b.final,
-payment:byId("payment").value,status:"New Order",
-date:new Date().toLocaleString("en-IN")
-});
+orders.push({name,phone,address,product:b.p.name,qty,price:b.p.price,total:b.total,discount:b.off,final:b.final,payment:byId("payment").value,status:"New Order",date:new Date().toLocaleString("en-IN")});
 saveData("malvyaOrders",orders);
-byId("orderMsg").innerHTML="<span class='success'>ऑर्डर बुक हो गया! धन्यवाद।</span>";
+byId("orderMsg").innerHTML="<span class='success'>ऑर्डर बुक हो गया।</span>";
 }
-
 function calculateSub(){
-let q=Math.max(0,Number(byId("subQty").value)||0);
-let days=Number(byId("subDays").value);
-let b=getBill(Number(byId("subProduct").value)||0,q);
-let total=b.final*days;
-byId("subBill").innerHTML=
-`प्रतिदिन बिल: ${money(b.final)}<br>अवधि: ${days} दिन<hr><h3>कुल Subscription: ${money(total)}</h3>`;
+let q=Math.max(0,Number(byId("subQty").value)||0),days=Number(byId("subDays").value);
+let b=billFor(Number(byId("subProduct").value)||0,q);
+byId("subBill").innerHTML=`प्रतिदिन बिल: ${money(b.final)}<br>अवधि: ${days} दिन<hr><h3>कुल Subscription: ${money(b.final*days)}</h3>`;
 }
-
 function placeSubscription(){
-let name=byId("subName").value.trim();
-let phone=byId("subPhone").value.trim();
-let address=byId("subAddress").value.trim();
-let qty=Number(byId("subQty").value);
+let name=byId("subName").value.trim(),phone=byId("subPhone").value.trim();
+let address=byId("subAddress").value.trim(),qty=Number(byId("subQty").value);
 let days=Number(byId("subDays").value);
-if(!name||!phone||!address||!qty||qty<=0){
-byId("subMsg").innerText="कृपया सभी जानकारी भरें।";
-return;
-}
-let b=getBill(Number(byId("subProduct").value),qty);
+if(!name||!phone||!address||qty<=0){byId("subMsg").innerText="सभी जानकारी भरें।";return;}
+let b=billFor(Number(byId("subProduct").value),qty);
 subs=getData("malvyaSubs",[]);
-subs.push({
-name,phone,address,product:b.p.name,qty,days,
-total:b.final*days,status:"Payment Pending",
-date:new Date().toLocaleString("en-IN")
-});
+subs.push({name,phone,address,product:b.p.name,qty,days,total:b.final*days,status:"Payment Pending",date:new Date().toLocaleString("en-IN")});
 saveData("malvyaSubs",subs);
-byId("subMsg").innerHTML="<span class='success'>Subscription request दर्ज हो गई। Payment Pending है।</span>";
+byId("subMsg").innerHTML="<span class='success'>Subscription request दर्ज हो गई।</span>";
 }
-
 function registerSeller(){
-let name=byId("sName").value.trim();
-let phone=byId("sPhone").value.trim();
-let address=byId("sAddress").value.trim();
-let stock=Number(byId("sStock").value);
+let name=byId("sName").value.trim(),phone=byId("sPhone").value.trim();
+let address=byId("sAddress").value.trim(),stock=Number(byId("sStock").value);
 if(!name||!phone||!address||byId("sStock").value===""||stock<0){
-byId("sellerMsg").innerText="सभी जानकारी भरें।";
-return;
+byId("sellerMsg").innerText="सभी जानकारी सही भरें।";return;
 }
 sellers=getData("malvyaSellers",[]);
-sellers.push({
-id:Date.now(),name,phone,address,
-type:byId("sType").value,stock,
-settlement:byId("sSettlement").value
-});
+sellers.push({id:Date.now(),name,phone,address,type:byId("sType").value,stock,settlement:"Monthly"});
 saveData("malvyaSellers",sellers);
 byId("sellerMsg").innerHTML="<span class='success'>Seller registration सेव हो गया।</span>";
 renderSeller();
 }
-
-function renderSeller(){
+function recordSale(){
 sellers=getData("malvyaSellers",[]);
 sales=getData("malvyaSales",[]);
-byId("sellerSelect").innerHTML=sellers.map(s=>
-`<option value="${s.id}">${s.name} (${s.type})</option>`
-).join("");
-let total=sales.reduce((a,s)=>a+Number(s.litres||0),0);
-let commission=sales.reduce((a,s)=>a+Number(s.commission||0),0);
-byId("sellerSummary").innerHTML=
-`<p>कुल दर्ज बिक्री: <b>${total} लीटर</b></p>
-<p>कुल कमीशन: <b>${money(commission)}</b></p>
-<p class="small">कमीशन ₹1 प्रति दर्ज बिक्री लीटर के हिसाब से है।`;
-}
-
-function recordSale(){
 let id=Number(byId("sellerSelect").value);
 let litres=Number(byId("soldLitres").value);
-sellers=getData("malvyaSellers",[]);
-sales=getData("malvyaSales",[]);
 let seller=sellers.find(s=>s.id===id);
-if(!seller||!litres||litres<=0){
-alert("Seller चुनें और सही बिक्री मात्रा डालें।");
-return;
-}
+if(!seller||!litres||litres<=0){alert("Seller चुनें और सही बिक्री मात्रा भरें।");return;}
+let now=new Date();
+let key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
 sales.push({
-sellerId:id,name:seller.name,litres,
-commission:litres,
-date:new Date().toLocaleString("en-IN"),
-settlement:seller.settlement
+sellerId:id,name:seller.name,litres,commission:litres,
+date:now.toLocaleString("en-IN"),
+dateISO:now.toISOString(),
+monthKey:key,
+settlement:"Monthly"
 });
 saveData("malvyaSales",sales);
 byId("soldLitres").value="";
 renderSeller();
 alert("बिक्री दर्ज हो गई। कमीशन: "+money(litres));
 }
-
-function login(){
-if(byId("pin").value!=="2468"){
-alert("गलत PIN");
-return;
+function reportFor(id,key){
+sales=getData("malvyaSales",[]);
+let rows=sales.filter(s=>String(s.sellerId)===String(id)&&saleMonth(s)===key);
+let litres=rows.reduce((a,s)=>a+Number(s.litres||0),0);
+let commission=rows.reduce((a,s)=>a+Number(s.commission??s.litres??0),0);
+let paid=monthlyPayments[id+"_"+key]==="Paid";
+return {rows,litres,commission,paid};
 }
+function renderMonthlyReport(){
+let id=byId("reportSeller").value,key=byId("reportMonth").value;
+if(!id||!key){byId("monthlyReport").innerHTML="Seller और महीना चुनें।";return;}
+let r=reportFor(id,key);
+byId("monthlyReport").innerHTML=`
+<div class="price"><b>${monthName(key)}</b></div>
+<div class="price">कुल बिक्री: <b>${r.litres} लीटर</b></div>
+<div class="price">कुल कमीशन: <b>${money(r.commission)}</b></div>
+<div class="price">भुगतान स्थिति: <b class="${r.paid?'success':'pending'}">${r.paid?'Paid':'Pending'}</b></div>
+<h3>बिक्री रिकॉर्ड</h3>
+${r.rows.length?r.rows.map(s=>`<div class="price">${safe(s.date||s.dateISO)} — ${s.litres} लीटर — ${money(s.commission||s.litres)}</div>`).join(""):"इस महीने कोई बिक्री दर्ज नहीं है।"}
+`;
+}
+function renderSeller(){
+sellers=getData("malvyaSellers",[]);
+sales=getData("malvyaSales",[]);
+let options=sellers.map(s=>`<option value="${s.id}">${safe(s.name)} (${safe(s.type)})</option>`).join("");
+byId("sellerSelect").innerHTML=options;
+byId("reportSeller").innerHTML=options;
+let m=currentMonth();
+byId("reportMonth").value=m;
+if(sellers.length){
+byId("reportSeller").value=String(sellers[0].id);
+byId("sellerSelect").value=String(sellers[0].id);
+renderMonthlyReport();
+}else{
+byId("monthlyReport").innerHTML="पहले Seller Register करें।";
+}
+let total=sales.reduce((a,s)=>a+Number(s.litres||0),0);
+let commission=sales.reduce((a,s)=>a+Number(s.commission??s.litres??0),0);
+byId("sellerSummary").innerHTML=`<p>कुल दर्ज बिक्री: <b>${total} लीटर</b></p><p>कुल कमीशन: <b>${money(commission)}</b></p><p class="small">मासिक कमीशन ₹1 प्रति बिक्री लीटर है।</p>`;
+}
+function login(){
+if(byId("pin").value!=="2468"){alert("गलत PIN");return;}
 byId("adminData").classList.remove("hidden");
 renderAdmin();
 }
-
 function renderAdmin(){
 products=getData("malvyaProducts",defaultProducts);
 orders=getData("malvyaOrders",[]);
@@ -390,79 +400,66 @@ subs=getData("malvyaSubs",[]);
 sellers=getData("malvyaSellers",[]);
 sales=getData("malvyaSales",[]);
 discount=Number(getData("malvyaDiscount",0));
+monthlyPayments=getData("malvyaMonthlyPayments",{});
 
-byId("rateEditor").innerHTML=products.map((p,i)=>`
-<label>${p.name} (${p.unit})</label>
-<input type="number" min="0" id="rate${i}" value="${p.price}">
-`).join("");
+byId("rateEditor").innerHTML=products.map((p,i)=>`<label>${p.name} (${p.unit})</label><input type="number" min="0" id="rate${i}" value="${p.price}">`).join("");
 byId("discountInput").value=discount;
 
 byId("orders").innerHTML=orders.length?orders.map(o=>`
-<div class="price"><span>
-<b>${safeText(o.name)}</b><br>
-${safeText(o.phone)}<br>
-${safeText(o.product)} × ${safeText(o.qty)}<br>
-${safeText(o.address)}<br>
-${safeText(o.date||o.time||"पुराना ऑर्डर")}<br>
-Discount: ${money(o.discount||0)}<br>
-Total: ${money(o.final!==undefined?o.final:o.total)}<br>
-Status: ${safeText(o.status)}
-</span></div>
+<div class="price"><b>${safe(o.name)}</b><br>${safe(o.phone)}<br>${safe(o.product)} × ${safe(o.qty)}<br>${safe(o.address)}<br>${safe(o.date||"पुराना ऑर्डर")}<br>Discount: ${money(o.discount)}<br>Total: ${money(o.final??o.total)}<br>Status: ${safe(o.status)}</div>
 `).join(""):"अभी कोई ऑर्डर नहीं।";
 
 byId("subs").innerHTML=subs.length?subs.map(s=>`
-<div class="price"><span>
-<b>${safeText(s.name)}</b><br>
-${safeText(s.phone)}<br>
-${safeText(s.product)} × ${safeText(s.qty)} रोज़<br>
-${safeText(s.days)} दिन<br>
-${safeText(s.address)}<br>
-${safeText(s.date||"पुरानी Subscription")}<br>
-Total: ${money(s.total)}<br>
-${safeText(s.status)}
-</span></div>
+<div class="price"><b>${safe(s.name)}</b><br>${safe(s.phone)}<br>${safe(s.product)} × ${safe(s.qty)} रोज़<br>${safe(s.days)} दिन<br>${safe(s.address)}<br>${safe(s.date||"पुरानी Subscription")}<br>Total: ${money(s.total)}<br>${safe(s.status)}</div>
 `).join(""):"अभी कोई Subscription नहीं।";
 
 byId("adminSellers").innerHTML=sellers.length?sellers.map(s=>{
-let sold=sales.filter(x=>x.sellerId===s.id)
-.reduce((a,x)=>a+Number(x.litres||0),0);
-return `<div class="price"><span>
-<b>${safeText(s.name)}</b> - ${safeText(s.type)}<br>
-Phone: ${safeText(s.phone)}<br>
-पता: ${safeText(s.address)}<br>
-उपलब्ध दूध: ${safeText(s.stock)} L<br>
-बिकी मात्रा: ${sold} L<br>
-कमीशन: ${money(sold)}<br>
-Settlement: ${safeText(s.settlement)}
-</span></div>`;
+let sold=sales.filter(x=>String(x.sellerId)===String(s.id)).reduce((a,x)=>a+Number(x.litres||0),0);
+return `<div class="price"><b>${safe(s.name)}</b> - ${safe(s.type)}<br>Phone: ${safe(s.phone)}<br>पता: ${safe(s.address)}<br>उपलब्ध दूध: ${safe(s.stock)} L<br>कुल बिकी मात्रा: ${sold} L<br>कुल कमीशन: ${money(sold)}<br>Settlement: Monthly</div>`;
 }).join(""):"अभी कोई Seller नहीं।";
-}
 
+let options=sellers.map(s=>`<option value="${s.id}">${safe(s.name)}</option>`).join("");
+byId("paySeller").innerHTML=options;
+byId("payMonth").value=currentMonth();
+renderPaymentReport();
+}
+function renderPaymentReport(){
+let id=byId("paySeller").value,key=byId("payMonth").value;
+if(!id||!key){byId("paymentReport").innerHTML="Seller और महीना चुनें।";return;}
+let r=reportFor(id,key);
+byId("paymentReport").innerHTML=`<p>महीना: <b>${monthName(key)}</b></p><p>बिक्री: <b>${r.litres} लीटर</b></p><p>कमीशन: <b>${money(r.commission)}</b></p><p>स्थिति: <b>${r.paid?'Paid':'Pending'}</b></p>`;
+}
+function markMonthPaid(){
+let id=byId("paySeller").value,key=byId("payMonth").value;
+if(!id||!key){alert("Seller और महीना चुनें।");return;}
+let r=reportFor(id,key);
+if(!r.litres){alert("इस महीने कोई बिक्री दर्ज नहीं है।");return;}
+monthlyPayments=getData("malvyaMonthlyPayments",{});
+monthlyPayments[id+"_"+key]="Paid";
+saveData("malvyaMonthlyPayments",monthlyPayments);
+renderPaymentReport();
+renderMonthlyReport();
+byId("paymentMsg").innerHTML="<span class='success'>इस महीने का कमीशन Paid के रूप में दर्ज हो गया।</span>";
+}
 function saveRates(){
-products=products.map((p,i)=>({
-...p,price:Math.max(0,Number(byId("rate"+i).value)||0)
-}));
+products=products.map((p,i)=>({...p,price:Math.max(0,Number(byId("rate"+i).value)||0)}));
 saveData("malvyaProducts",products);
-renderHome();
-fillProducts();
-calculateOrder();
-calculateSub();
-alert("नए Market Rates सेव हो गए।");
+renderHome();fillProducts();
+calculateOrder();calculateSub();
+alert("रेट अपडेट हो गए।");
 }
-
 function saveDiscount(){
 discount=Math.min(100,Math.max(0,Number(byId("discountInput").value)||0));
 saveData("malvyaDiscount",discount);
-renderHome();
-calculateOrder();
-calculateSub();
+renderHome();calculateOrder();calculateSub();
 byId("discountMsg").innerText="Discount अपडेट हो गया: "+discount+"%";
 }
-
 function logout(){
 byId("adminData").classList.add("hidden");
 byId("pin").value="";
 }
+byId("paySeller").addEventListener("change",renderPaymentReport);
+byId("payMonth").addEventListener("change",renderPaymentReport);
 
 renderHome();
 fillProducts();
