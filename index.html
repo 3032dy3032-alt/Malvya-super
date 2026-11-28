@@ -7,260 +7,247 @@
 <title>Malvya Super</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#17251d}
-header{background:#087b45;color:white;padding:22px 16px;border-radius:0 0 22px 22px}
+body{margin:0;font-family:Arial;background:#f2f7f3;color:#222}
+header{background:#087b45;color:white;padding:22px 16px}
 header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;font-size:14px}
+header p{margin:7px 0 0}
 .container{padding:15px;max-width:650px;margin:auto}
-.tabs{display:flex;gap:10px;margin:15px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
 button{border:0;border-radius:9px;padding:12px;background:#087b45;color:white;font-size:15px;cursor:pointer}
 .tabs button{flex:1}
-.card{background:white;padding:16px;border-radius:14px;margin:13px 0;box-shadow:0 2px 9px #00000010}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
 h2{font-size:20px;margin:5px 0 14px}
-h3{margin:5px 0 8px}
-input,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd8cf;border-radius:8px;font-size:15px;background:white}
-.product{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.product button{padding:8px 13px}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{padding:7px 12px}
-.small{color:#66766c;font-size:13px}
-.price{color:#087b45;font-weight:bold}
-.full{width:100%;margin-top:10px}
+h3{margin:5px 0 10px}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:white}
+label{font-weight:bold;font-size:14px}
+.primary{width:100%;background:#087b45}
+.product{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
 .hidden{display:none}
-.tag{display:inline-block;background:#e6f5eb;color:#087b45;padding:6px 9px;border-radius:7px;font-size:12px}
+.green{color:#087b45}
+.small{font-size:13px;color:#666}
+.order{border-bottom:1px solid #ddd;padding:12px 0}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🥛 Malvya Super</h1>
-<p>आपके घर तक ताजा दूध और डेयरी प्रोडक्ट</p>
-<p>📍 Varanasi, Uttar Pradesh</p>
+<p>Fresh Milk & Dairy Products Delivery</p>
+<p>📍 Varanasi</p>
 </header>
 
 <div class="container">
 
 <div class="tabs">
-<button onclick="showPage('customer')">Customer</button>
-<button onclick="showPage('seller')">Seller</button>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('order')">Order</button>
+<button onclick="showPage('subscription')">Subscription</button>
+<button onclick="showPage('admin')">Admin</button>
 </div>
 
-<section id="customer">
+<section id="home">
 <div class="card">
-<h2>अपने दूध वाले को चुनें</h2>
-<p class="small">अपने इलाके के Seller को चुनकर घर पर दूध मंगवाएँ।</p>
-<div id="sellerList"></div>
+<h2>Welcome to Malvya Super!</h2>
+<p>आपका अपना दूध और डेयरी प्रोडक्ट डिलीवरी ऐप।</p>
+<h3 class="green">हमारे प्रोडक्ट</h3>
+<div class="product"><span>🥛 दूध</span><b>Fresh Milk</b></div>
+<div class="product"><span>🥣 दही</span><b>Fresh Curd</b></div>
+<div class="product"><span>🧀 पनीर</span><b>Fresh Paneer</b></div>
+<div class="product"><span>🧈 घी</span><b>Pure Ghee</b></div>
+<button class="primary" onclick="showPage('order')">अभी ऑर्डर करें</button>
 </div>
 
 <div class="card">
-<h2>डेयरी प्रोडक्ट चुनें</h2>
-<div id="products"></div>
-</div>
-
-<div class="card">
-<h2>डिलीवरी की जानकारी</h2>
-<label>आपका नाम</label>
-<input id="customerName" placeholder="अपना नाम लिखें">
-<label>मोबाइल नंबर</label>
-<input id="phone" type="tel" placeholder="10 अंकों का नंबर">
-<label>पूरा पता</label>
-<input id="address" placeholder="मकान नंबर, मोहल्ला, वाराणसी">
-<label>डिलीवरी का विकल्प</label>
-<select id="emergency" onchange="updateTotal()">
-<option value="0">Normal Delivery - मुफ्त अतिरिक्त चार्ज</option>
-<option value="20">Emergency Delivery - ₹20 अतिरिक्त</option>
-</select>
-<div id="deliveryTime" class="tag"></div>
-<h3 id="total">कुल राशि: ₹0</h3>
-<button class="full" onclick="bookOrder()">बुकिंग करें</button>
-<p class="small">यह अभी डेमो बुकिंग है। ऑनलाइन भुगतान और असली ऑर्डर सिस्टम बाद में जोड़ा जाएगा।</p>
-</div>
-<div class="card">
-<h2>आपकी बुकिंग</h2>
-<div id="orders">अभी कोई बुकिंग नहीं है।</div>
+<h3>🚚 Delivery Timing</h3>
+<p>सुबह बुकिंग: शाम 6 से 8 बजे</p>
+<p>शाम बुकिंग: अगले दिन सुबह 8 से 10 बजे</p>
 </div>
 </section>
 
-<section id="seller" class="hidden">
+<section id="order" class="hidden">
 <div class="card">
-<h2>Seller Registration</h2>
-<p class="small">दुकान होना जरूरी नहीं। घर से दूध सप्लाई करने वाले भी रजिस्ट्रेशन कर सकते हैं।</p>
+<h2>Place Your Order</h2>
 <label>आपका नाम</label>
-<input id="sname" placeholder="जैसे: राम दूध वाला">
+<input id="name" placeholder="अपना नाम लिखें">
 <label>मोबाइल नंबर</label>
-<input id="sphone" placeholder="मोबाइल नंबर">
-<label>इलाका</label>
-<input id="area" placeholder="जैसे: जल्हूपुर">
+<input id="phone" type="tel" maxlength="10" placeholder="10 अंकों का नंबर">
 <label>पूरा पता</label>
-<input id="saddress" placeholder="अपना पूरा पता">
-<label>दूध का प्रकार</label>
-<select id="milk">
-<option>गाय का दूध</option>
-<option>भैंस का दूध</option>
-<option>गाय और भैंस दोनों</option>
+<input id="address" placeholder="मकान नंबर, मोहल्ला">
+<label>प्रोडक्ट चुनें</label>
+<select id="product">
+<option value="Milk">दूध</option>
+<option value="Curd">दही</option>
+<option value="Paneer">पनीर</option>
+<option value="Ghee">घी</option>
 </select>
-<label>प्रति लीटर कीमत (₹)</label>
-<input id="milkPrice" type="number" placeholder="जैसे 60">
-<button class="full" onclick="registerSeller()">Seller Register करें</button>
+<label>मात्रा</label>
+<input id="qty" type="number" min="1" value="1">
+<label>पेमेंट का तरीका</label>
+<select id="payment">
+<option>Cash on Delivery</option>
+<option>UPI - Payment Pending</option>
+</select>
+<button class="primary" onclick="placeOrder()">ऑर्डर बुक करें</button>
+<p id="orderMsg" class="green"></p>
 </div>
+</section>
+
+<section id="subscription" class="hidden">
 <div class="card">
-<h2>Seller के ऑर्डर</h2>
-<div id="sellerOrders">अभी कोई ऑर्डर नहीं।</div>
+<h2>Milk Subscription</h2>
+<p>अपनी सुविधा के अनुसार प्लान चुनें।</p>
+<label>आपका नाम</label>
+<input id="subName" placeholder="नाम">
+<label>मोबाइल नंबर</label>
+<input id="subPhone" maxlength="10" placeholder="मोबाइल नंबर">
+<label>पता</label>
+<input id="subAddress" placeholder="पूरा पता">
+<label>दूध प्रतिदिन (लीटर)</label>
+<input id="subQty" type="number" min="1" value="1">
+<label>सब्सक्रिप्शन प्लान</label>
+<select id="days">
+<option value="7">7 दिन</option>
+<option value="30">30 दिन</option>
+</select>
+<button class="primary" onclick="subscribe()">सब्सक्रिप्शन बुक करें</button>
+<p id="subMsg" class="green"></p>
+<p class="small">पेमेंट की पुष्टि Admin द्वारा की जाएगी।</p>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="card">
+<h2>Admin Panel</h2>
+<input id="pin" type="password" placeholder="Admin PIN">
+<button class="primary" onclick="login()">Login</button>
+<div id="adminData" class="hidden">
+<h3>📦 All Orders</h3>
+<div id="orders"></div>
+<h3>📅 Subscriptions</h3>
+<div id="subs"></div>
+<button onclick="logout()" style="background:#555">Logout</button>
+</div>
 </div>
 </section>
 
 </div>
+
+<footer>© 2026 Malvya Super | Freshness Delivered Daily</footer>
 
 <script>
-let sellers = JSON.parse(localStorage.getItem("ms_sellers") || "null") || [
-{name:"राम दूध वाला",area:"जल्हूपुर",address:"जल्हूपुर, वाराणसी",milk:"भैंस का दूध",price:70,rating:4.8},
-{name:"श्याम डेयरी",area:"पांडेयपुर",address:"पांडेयपुर, वाराणसी",milk:"गाय का दूध",price:60,rating:4.6}
-];
-
-let products=[
-{name:"भैंस का दूध",price:70,qty:0},
-{name:"गाय का दूध",price:60,qty:0},
-{name:"दही",price:80,qty:0},
-{name:"पनीर",price:350,qty:0},
-{name:"घी",price:600,qty:0}
-];
-
-let selectedSeller=0;
-let orders=JSON.parse(localStorage.getItem("ms_orders") || "[]");
-
 function showPage(page){
-document.getElementById("customer").classList.toggle("hidden",page!=="customer");
-document.getElementById("seller").classList.toggle("hidden",page!=="seller");
+['home','order','subscription','admin'].forEach(id=>{
+document.getElementById(id).classList.add('hidden');
+});
+document.getElementById(page).classList.remove('hidden');
 }
 
-function renderSellers(){
-document.getElementById("sellerList").innerHTML=sellers.map((s,i)=>`
-<div class="card">
-<h3>${s.name}</h3>
-<p>📍 ${s.area} | ${s.address}</p>
-<p>🥛 ${s.milk} | ₹${s.price}/लीटर</p>
-<p>⭐ ${s.rating} / 5</p>
-<button onclick="selectSeller(${i})">${selectedSeller===i?"Selected":"इस Seller को चुनें"}</button>
-</div>`).join("");
-}
-function selectSeller(i){
-selectedSeller=i;
-renderSellers();
+function getData(key){
+return JSON.parse(localStorage.getItem(key)||'[]');
 }
 
-function renderProducts(){
-document.getElementById("products").innerHTML=products.map((p,i)=>`
-<div class="card">
-<div class="product">
-<div><b>${p.name}</b><br><span class="price">₹${p.price}</span></div>
-<div class="qty">
-<button onclick="changeQty(${i},-1)">−</button>
-<b>${p.qty}</b>
-<button onclick="changeQty(${i},1)">+</button>
-</div>
-</div>
-</div>`).join("");
-updateTotal();
+function saveData(key,data){
+localStorage.setItem(key,JSON.stringify(data));
 }
 
-function changeQty(i,n){
-products[i].qty=Math.max(0,products[i].qty+n);
-renderProducts();
+function deliveryTime(){
+let h=new Date().getHours();
+return h<12
+?'आज शाम 6 बजे से 8 बजे'
+:'कल सुबह 8 बजे से 10 बजे';
 }
 
-function updateTotal(){
-let amount=products.reduce((sum,p)=>sum+p.price*p.qty,0);
-let emergency=Number(document.getElementById("emergency").value);
-document.getElementById("total").innerText="कुल राशि: ₹"+(amount+emergency);
-let now=new Date();
-let delivery=now.getHours()<12
-?"आज शाम 6 बजे से 8 बजे तक"
-:"अगली सुबह 8 बजे से 10 बजे तक";
-document.getElementById("deliveryTime").innerText="डिलीवरी: "+delivery;
-}
+function placeOrder(){
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let address=document.getElementById('address').value.trim();
+let product=document.getElementById('product').value;
+let qty=Number(document.getElementById('qty').value);
+let payment=document.getElementById('payment').value;
 
-function registerSeller(){
-let name=document.getElementById("sname").value.trim();
-let phone=document.getElementById("sphone").value.trim();
-let area=document.getElementById("area").value.trim();
-let address=document.getElementById("saddress").value.trim();
-let milk=document.getElementById("milk").value;
-let price=Number(document.getElementById("milkPrice").value);
-if(!name||!phone||!area||!address||!price){
-alert("सभी जानकारी सही से भरें।");
+if(!name||!/^[0-9]{10}$/.test(phone)||!address||qty<1){
+alert('सभी जानकारी सही भरें।');
 return;
 }
-if(!/^[6-9]\d{9}$/.test(phone)){
-alert("सही 10 अंकों का मोबाइल नंबर लिखें।");
-return;
-}
-if(price<=0){alert("सही कीमत लिखें।");return;}
-sellers.push({name,phone,area,address,milk,price,rating:"नया"});
-localStorage.setItem("ms_sellers",JSON.stringify(sellers));
-alert("Seller की जानकारी इस डेमो में सेव हो गई!");
-renderSellers();
+
+let data=getData('malvyaOrders');
+data.push({
+name,phone,address,product,qty,payment,
+delivery:deliveryTime(),
+status:'New Order',
+date:new Date().toLocaleString('hi-IN')
+});
+saveData('malvyaOrders',data);
+
+document.getElementById('orderMsg').innerText=
+'ऑर्डर बुक हो गया! डिलीवरी: '+deliveryTime();
 }
 
-function bookOrder(){
-let name=document.getElementById("customerName").value.trim();
-let phone=document.getElementById("phone").value.trim();
-let address=document.getElementById("address").value.trim();
-let selected=products.filter(p=>p.qty>0);
-if(!name||!phone||!address||selected.length===0){
-alert("नाम, मोबाइल, पता और प्रोडक्ट भरें।");
+function subscribe(){
+let name=document.getElementById('subName').value.trim();
+let phone=document.getElementById('subPhone').value.trim();
+let address=document.getElementById('subAddress').value.trim();
+let qty=Number(document.getElementById('subQty').value);
+let days=Number(document.getElementById('days').value);
+
+if(!name||!/^[0-9]{10}$/.test(phone)||!address||qty<1){
+alert('सभी जानकारी सही भरें।');
 return;
 }
-if(!/^[6-9]\d{9}$/.test(phone)){
-alert("सही 10 अंकों का मोबाइल नंबर लिखें।");
+
+let data=getData('malvyaSubs');
+data.push({
+name,phone,address,qty,days,
+status:'Payment Pending',
+date:new Date().toLocaleString('hi-IN')
+});
+saveData('malvyaSubs',data);
+
+document.getElementById('subMsg').innerText=
+days+' दिन का सब्सक्रिप्शन बुक हो गया। पेमेंट की पुष्टि बाकी है।';
+}
+
+function login(){
+if(document.getElementById('pin').value!=='2468'){
+alert('गलत Admin PIN');
 return;
 }
-let emergency=Number(document.getElementById("emergency").value);
-let amount=selected.reduce((sum,p)=>sum+p.price*p.qty,0)+emergency;
-let now=new Date();
-let delivery=now.getHours()<12
-?"आज शाम 6-8 बजे"
-:"अगली सुबह 8-10 बजे";
-let order={
-id:Date.now(),
-name,phone,address,
-seller:sellers[selectedSeller].name,
-items:selected.map(p=>p.name+" × "+p.qty).join(", "),
-amount,delivery,status:"नई बुकिंग"
-};
-orders.push(order);
-localStorage.setItem("ms_orders",JSON.stringify(orders));
-products.forEach(p=>p.qty=0);
-renderProducts();
-renderOrders();
-alert("डेमो बुकिंग दर्ज हो गई!");
+document.getElementById('adminData').classList.remove('hidden');
+loadAdmin();
 }
 
-function renderOrders(){
-document.getElementById("orders").innerHTML=orders.length?
-orders.map(o=>`<div class="card">
-<b>ऑर्डर #${o.id}</b>
-<p>${o.items}</p>
-<p>Seller: ${o.seller}</p>
-<p>डिलीवरी: ${o.delivery}</p>
-<p>कुल: ₹${o.amount}</p>
-<p>स्थिति: ${o.status}</p>
-</div>`).join(""):"अभी कोई बुकिंग नहीं है।";
-document.getElementById("sellerOrders").innerHTML=orders.length?
-orders.map(o=>`<div class="card">
-<b>ऑर्डर #${o.id}</b>
-<p>ग्राहक: ${o.name}</p>
-<p>मोबाइल: ${o.phone}</p>
-<p>पता: ${o.address}</p>
-<p>प्रोडक्ट: ${o.items}</p>
-<p>डिलीवरी: ${o.delivery}</p>
-<p>राशि: ₹${o.amount}</p>
-</div>`).join(""):"अभी कोई ऑर्डर नहीं।";
+function loadAdmin(){
+let orders=getData('malvyaOrders');
+let subs=getData('malvyaSubs');
+
+document.getElementById('orders').innerHTML=
+orders.length?orders.map(o=>`
+<div class="order">
+<b>${o.name}</b> - ${o.phone}<br>
+${o.product} × ${o.qty}<br>
+${o.address}<br>
+Delivery: ${o.delivery}<br>
+Payment: ${o.payment}<br>
+Status: ${o.status}
+</div>`).join(''):'अभी कोई ऑर्डर नहीं है।';
+
+document.getElementById('subs').innerHTML=
+subs.length?subs.map(s=>`
+<div class="order">
+<b>${s.name}</b> - ${s.phone}<br>
+${s.qty} लीटर प्रतिदिन<br>
+${s.days} दिन का प्लान<br>
+${s.address}<br>
+${s.status}
+</div>`).join(''):'अभी कोई सब्सक्रिप्शन नहीं है।';
 }
 
-renderSellers();
-renderProducts();
-renderOrders();
+function logout(){
+document.getElementById('adminData').classList.add('hidden');
+document.getElementById('pin').value='';
+}
 </script>
+
 </body>
 </html>
-  
