@@ -2,102 +2,46 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Malvya Super</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f8f4;
- color:#222;
-}
-header{
- background:#087b45;
- color:white;
- text-align:center;
- padding:20px;
-}
+body{margin:0;font-family:Arial;background:#f3f8f4;color:#222}
+header{background:#087b45;color:white;text-align:center;padding:22px}
 header h1{margin:0}
-header p{margin:7px 0 0}
-.container{
- max-width:650px;
- margin:auto;
- padding:15px;
-}
-.card{
- background:white;
- padding:18px;
- border-radius:13px;
- margin:14px 0;
- box-shadow:0 2px 9px #00000012;
-}
+.container{max-width:650px;margin:auto;padding:14px}
+.card{background:white;padding:17px;border-radius:12px;margin:14px 0;box-shadow:0 2px 9px #0001}
 h2{color:#087b45;font-size:20px}
-input,select,button{
- width:100%;
- padding:13px;
- margin:7px 0;
- border-radius:7px;
- border:1px solid #ccc;
- font-size:15px;
-}
-button{
- background:#087b45;
- color:white;
- border:0;
- font-weight:bold;
- cursor:pointer;
-}
-button.secondary{background:#333}
-button.google{background:#4285f4}
-button:disabled{opacity:.5}
-.price{
- color:#087b45;
- font-weight:bold;
-}
-.result{
- background:#e9f7ed;
- padding:14px;
- border-radius:8px;
- margin-top:12px;
-}
+input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{background:#087b45;color:white;border:0;font-weight:bold}
+.google{background:#4285f4}
+.dark{background:#333}
+.price{color:#087b45;font-weight:bold}
+.result{background:#e9f7ed;padding:12px;border-radius:8px}
 .small{font-size:13px;color:#666}
-.hidden{display:none}
-.order{
- border:1px solid #ddd;
- padding:12px;
- border-radius:8px;
- margin:10px 0;
-}
-footer{
- text-align:center;
- padding:20px;
- color:#666;
- font-size:13px;
-}
+.order{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}
+footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>🥛 Malvya Super</h1>
-<p>शुद्ध दूध और डेयरी उत्पाद अब आपके घर पर</p>
+<p>शुद्ध दूध और डेयरी उत्पाद घर बैठे मंगाएँ</p>
 </header>
 
 <div class="container">
 
 <div class="card">
 <h2>Customer Login</h2>
-<input id="email" type="email" placeholder="अपना Email लिखें">
+<input id="email" type="email" placeholder="Email">
 <input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
-<button id="signupBtn" class="secondary">Create Account</button>
-<button id="googleBtn" class="google">Continue with Google</button>
-<p id="authMessage" class="small"></p>
-<button id="logoutBtn" class="secondary hidden">Logout</button>
-<p id="userInfo" class="small"></p>
+<button id="login">Login</button>
+<button id="signup" class="dark">Create Account</button>
+<button id="google" class="google">Google Login</button>
+<button id="logout" class="dark" hidden>Logout</button>
+<p id="authMsg" class="small"></p>
+<p id="userMsg" class="small"></p>
 </div>
 
 <div class="card">
@@ -111,413 +55,266 @@ footer{
 </select>
 
 <div id="qualityBox">
-<label>दूध की Quality चुनें</label>
+<label>Milk Quality</label>
 <select id="quality">
-<option value="5.0">Quality 5.0</option>
-<option value="4.8">Quality 4.8</option>
-<option value="4.5">Quality 4.5</option>
+<option value="5.0">5.0</option>
+<option value="4.8">4.8</option>
+<option value="4.5">4.5</option>
 </select>
 </div>
 
-<label>मात्रा चुनें</label>
-<input id="quantity" type="number" min="0.5" step="0.5" value="1">
+<label>मात्रा (लीटर / किलो)</label>
+<input id="qty" type="number" min="0.5" step="0.5" value="1">
 
-<p class="price" id="unitPrice">कीमत: ₹80 प्रति लीटर</p>
-
+<p id="unitPrice" class="price"></p>
 <div class="result">
-<strong>कुल कीमत:</strong>
+कुल कीमत:
 <h2 id="total">₹80</h2>
 </div>
 </div>
 
 <div class="card">
 <h2>Delivery Details</h2>
-<input id="customerName" placeholder="आपका पूरा नाम">
-<input id="phone" type="tel" maxlength="10" placeholder="मोबाइल नंबर">
-<input id="address" placeholder="पूरा पता और मोहल्ला">
+<input id="name" placeholder="पूरा नाम">
+<input id="phone" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+<input id="address" placeholder="पूरा पता, मोहल्ला और शहर">
+
 <select id="delivery">
-<option value="normal">Normal Delivery (Free)</option>
-<option value="emergency">Emergency Delivery (+₹20)</option>
+<option value="normal">Normal Delivery - Free</option>
+<option value="emergency">Emergency Delivery - ₹20 Extra</option>
 </select>
 
 <select id="payment">
 <option value="COD">Cash on Delivery</option>
-<option value="UPI">UPI</option>
-<option value="Card">Debit / Credit Card</option>
+<option value="UPI">UPI (अभी भुगतान Gateway जरूरी है)</option>
+<option value="Card">Card (अभी भुगतान Gateway जरूरी है)</option>
 </select>
 
-<button id="orderBtn">ऑर्डर बुक करें</button>
-<p class="small">
-UPI और Card का वास्तविक ऑनलाइन भुगतान Gateway जोड़ने के बाद चालू होगा।
-</p>
-<p id="orderMessage"></p>
+<button id="placeOrder">ऑर्डर बुक करें</button>
+<p id="orderMsg"></p>
 </div>
 
 <div class="card">
 <h2>Delivery Timing</h2>
-<p>🕕 दोपहर 12 बजे से पहले बुकिंग: शाम 6 से 8 बजे</p>
-<p>🌅 दोपहर 12 बजे के बाद बुकिंग: अगली सुबह 8 से 10 बजे</p>
-<p>🚚 Emergency Delivery: अतिरिक्त ₹20</p>
+<p>दोपहर 12 बजे से पहले: शाम 6 से 8 बजे</p>
+<p>12 बजे के बाद: अगली सुबह 8 से 10 बजे</p>
+<p>Emergency Delivery: ₹20 अतिरिक्त</p>
 </div>
 
 <div class="card">
 <h2>मेरे ऑर्डर</h2>
-<button id="myOrdersBtn">My Orders देखें</button>
-<div id="ordersList"></div>
+<button id="showOrders">My Orders</button>
+<div id="orders"></div>
 </div>
 
 </div>
 
-<footer>
-© 2026 Malvya Super | Varanasi
-</footer>
+<footer>© Malvya Super | Varanasi</footer>
 
 <script type="module">
 
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- GoogleAuthProvider,
- signInWithPopup,
- onAuthStateChanged,
- signOut
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,GoogleAuthProvider,
+signInWithPopup,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- addDoc,
- query,
- where,
- getDocs,
- serverTimestamp
+getFirestore,collection,addDoc,query,
+where,getDocs,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-
-// 1. APNA FIREBASE CONFIG YAHAAN DALO
+// APNA FIREBASE CONFIG YAHAAN DALO
 
 const firebaseConfig = {
- apiKey: "YOUR_API_KEY",
- authDomain: "YOUR_AUTH_DOMAIN",
- projectId: "YOUR_PROJECT_ID",
- storageBucket: "YOUR_STORAGE_BUCKET",
- messagingSenderId: "YOUR_SENDER_ID",
- appId: "YOUR_APP_ID",
- measurementId: "YOUR_MEASUREMENT_ID"
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_AUTH_DOMAIN",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_STORAGE_BUCKET",
+messagingSenderId: "YOUR_SENDER_ID",
+appId: "YOUR_APP_ID",
+measurementId: "YOUR_MEASUREMENT_ID"
 };
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
 
-// 2. FIREBASE START
+let user=null;
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-
-let currentUser = null;
-
-
-// 3. PRODUCT PRICES
-
-const prices = {
- buffalo: {
-  "5.0":80,
-  "4.8":75,
-  "4.5":73
- },
- cow: {
-  "5.0":65,
-  "4.8":60,
-  "4.5":57
- },
- curd: 85,
- paneer: 325,
- ghee: 655
+const prices={
+buffalo:{"5.0":80,"4.8":75,"4.5":73},
+cow:{"5.0":65,"4.8":60,"4.5":57},
+curd:85,paneer:325,ghee:655
 };
 
-const names = {
- buffalo:"भैंस का दूध",
- cow:"गाय का दूध",
- curd:"दही",
- paneer:"पनीर",
- ghee:"घी"
+const names={
+buffalo:"भैंस का दूध",
+cow:"गाय का दूध",
+curd:"दही",
+paneer:"पनीर",
+ghee:"घी"
 };
 
-
-// 4. PRICE CALCULATION
-
-const product = document.getElementById("product");
-const quality = document.getElementById("quality");
-const quantity = document.getElementById("quantity");
-const delivery = document.getElementById("delivery");
+const $=id=>document.getElementById(id);
 
 function calculate(){
+let p=$("product").value;
+let q=Number($("qty").value)||0;
+let unit=(p==="buffalo"||p==="cow")
+?prices[p][$("quality").value]:prices[p];
 
- const p = product.value;
- const q = parseFloat(quantity.value) || 0;
+$("qualityBox").hidden=!(p==="buffalo"||p==="cow");
 
- let unit = prices[p];
+$("unitPrice").innerText="कीमत ₹"+unit+
+((p==="curd"||p==="paneer"||p==="ghee")?"/किलो":"/लीटर");
 
- if(p==="buffalo" || p==="cow"){
-  unit = prices[p][quality.value];
- }
+let total=unit*q;
+if($("delivery").value==="emergency")total+=20;
 
- document.getElementById("qualityBox").style.display =
- (p==="buffalo" || p==="cow") ? "block":"none";
-
- document.getElementById("unitPrice").innerText =
- "कीमत: ₹"+unit+
- ((p==="curd" || p==="paneer" || p==="ghee") ? " प्रति किलो":" प्रति लीटर");
-
- let total = unit*q;
-
- if(delivery.value==="emergency"){
-  total += 20;
- }
-
- document.getElementById("total").innerText =
- "₹"+total.toFixed(2);
-
- return {unit,total};
+$("total").innerText="₹"+total.toFixed(2);
+return {unit,total};
 }
 
-product.addEventListener("change",calculate);
-quality.addEventListener("change",calculate);
-quantity.addEventListener("input",calculate);
-delivery.addEventListener("change",calculate);
-
+["product","quality","qty","delivery"].forEach(id=>{
+$(id).addEventListener("input",calculate);
+$(id).addEventListener("change",calculate);
+});
 calculate();
 
+// SIGNUP
 
-// 5. EMAIL SIGNUP
-
-document.getElementById("signupBtn").onclick =
- async ()=>{
-
- try{
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  await createUserWithEmailAndPassword(auth,email,password);
-
-  document.getElementById("authMessage").innerText =
-  "Account बन गया है।";
-
- }catch(e){
-  document.getElementById("authMessage").innerText=e.message;
- }
+$("signup").onclick=async()=>{
+try{
+await createUserWithEmailAndPassword(
+auth,$("email").value,$("password").value);
+$("authMsg").innerText="Account बन गया!";
+}catch(e){$("authMsg").innerText=e.message;}
 };
 
+// LOGIN
 
-// 6. EMAIL LOGIN
-
-document.getElementById("loginBtn").onclick =
- async ()=>{
-
- try{
-  await signInWithEmailAndPassword(
-   auth,
-   document.getElementById("email").value,
-   document.getElementById("password").value
-  );
-
-  document.getElementById("authMessage").innerText="Login सफल!";
-
- }catch(e){
-  document.getElementById("authMessage").innerText=e.message;
- }
+$("login").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(
+auth,$("email").value,$("password").value);
+$("authMsg").innerText="Login सफल!";
+}catch(e){$("authMsg").innerText=e.message;}
 };
 
+// GOOGLE LOGIN
 
-// 7. GOOGLE LOGIN
-
-document.getElementById("googleBtn").onclick =
- async ()=>{
-
- try{
-  await signInWithPopup(auth,provider);
-  document.getElementById("authMessage").innerText="Google Login सफल!";
-
- }catch(e){
-  document.getElementById("authMessage").innerText=e.message;
- }
+$("google").onclick=async()=>{
+try{
+await signInWithPopup(auth,provider);
+}catch(e){$("authMsg").innerText=e.message;}
 };
 
+// LOGIN STATUS
 
-// 8. LOGIN STATUS
-
-onAuthStateChanged(auth,user=>{
-
- currentUser=user;
-
- document.getElementById("logoutBtn").classList.toggle("hidden",!user);
-
- document.getElementById("userInfo").innerText =
- user ? "Login: "+(user.email || user.displayName) : "पहले Login करें";
-
- document.getElementById("orderBtn").disabled=!user;
-
+onAuthStateChanged(auth,u=>{
+user=u;
+$("logout").hidden=!u;
+$("userMsg").innerText=u?"Login: "+(u.email||u.displayName):"Login नहीं है";
 });
 
+// LOGOUT
 
-// 9. LOGOUT
+$("logout").onclick=()=>signOut(auth);
 
-document.getElementById("logoutBtn").onclick =
- async ()=>{
- await signOut(auth);
- document.getElementById("authMessage").innerText="Logout हो गया।";
+// ORDER
+
+$("placeOrder").onclick=async()=>{
+if(!user){
+$("orderMsg").innerText="पहले Login करें";
+return;
+}
+
+let name=$("name").value.trim();
+let phone=$("phone").value.trim();
+let address=$("address").value.trim();
+let qty=Number($("qty").value);
+
+if(!name||!address||!/^[0-9]{10}$/.test(phone)||!Number.isFinite(qty)||qty<=0){
+$("orderMsg").innerText="सही जानकारी भरें";
+return;
+}
+
+let p=$("product").value;
+let amount=calculate();
+let beforeNoon=new Date().getHours()<12;
+
+let data={
+uid:user.uid,
+email:user.email||"",
+customerName:name,
+phone:phone,
+address:address,
+product:p,
+productName:names[p],
+quality:(p==="buffalo"||p==="cow")? $("quality").value:null,
+quantity:qty,
+unitPrice:amount.unit,
+total:amount.total,
+deliveryCharge:$("delivery").value==="emergency"?20:0,
+deliveryType:$("delivery").value,
+deliveryTime:beforeNoon?"आज शाम 6 से 8 बजे":"अगली सुबह 8 से 10 बजे",
+paymentMethod:$("payment").value,
+status:"Pending",
+createdAt:serverTimestamp()
 };
 
-
-// 10. PLACE ORDER
-
-document.getElementById("orderBtn").onclick =
- async ()=>{
-
- const message=document.getElementById("orderMessage");
-
- if(!currentUser){
-  message.innerText="पहले Login करें।";
-  return;
- }
-
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const address=document.getElementById("address").value.trim();
- const qty=parseFloat(quantity.value);
-
- if(!name || !phone || !address || !Number.isFinite(qty) || qty<=0){
-  message.innerText="सभी जानकारी सही से भरें।";
-  return;
- }
-
- if(!/^[0-9]{10}$/.test(phone)){
-  message.innerText="10 अंकों का मोबाइल नंबर लिखें।";
-  return;
- }
-
- const p=product.value;
- const price=calculate();
-
- const now=new Date();
- const beforeNoon=now.getHours()<12;
-
- const deliveryTime=beforeNoon
- ? "आज शाम 6 से 8 बजे"
- : "अगली सुबह 8 से 10 बजे";
-
- const orderData={
-
-  uid:currentUser.uid,
-  email:currentUser.email || "",
-  customerName:name,
-  phone:phone,
-  address:address,
-
-  product:p,
-  productName:names[p],
-
-  quality:(p==="buffalo" || p==="cow")
-  ? quality.value : null,
-
-  quantity:qty,
-  unitPrice:price.unit,
-  deliveryCharge:delivery.value==="emergency"?20:0,
-  total:price.total,
-
-  deliveryType:delivery.value,
-  deliveryTime:deliveryTime,
-  paymentMethod:document.getElementById("payment").value,
-
-  status:"Pending",
-  createdAt:serverTimestamp()
-
- };
-
- try{
-
-  message.innerText="ऑर्डर सेव हो रहा है...";
-
-  const result=await addDoc(
-   collection(db,"orders"),
-   orderData
-  );
-
-  message.innerText=
-  "ऑर्डर सफलतापूर्वक बुक हो गया! Order ID: "+result.id+
-  " | Delivery: "+deliveryTime;
-
- }catch(e){
-
-  message.innerText="ऑर्डर सेव नहीं हुआ: "+e.message;
-
- }
-
+try{
+$("placeOrder").disabled=true;
+let ref=await addDoc(collection(db,"orders"),data);
+$("orderMsg").innerText="ऑर्डर बुक हो गया! ID: "+ref.id;
+}catch(e){
+$("orderMsg").innerText="Error: "+e.message;
+}finally{
+$("placeOrder").disabled=false;
+}
 };
 
+// MY ORDERS
 
-// 11. MY ORDERS
+$("showOrders").onclick=async()=>{
+if(!user){
+$("orders").innerText="पहले Login करें";
+return;
+}
 
-document.getElementById("myOrdersBtn").onclick =
- async ()=>{
+$("orders").innerText="Loading...";
 
- const list=document.getElementById("ordersList");
+try{
+let q=query(collection(db,"orders"),where("uid","==",user.uid));
+let result=await getDocs(q);
+$("orders").innerHTML="";
 
- if(!currentUser){
-  list.innerText="पहले Login करें।";
-  return;
- }
+if(result.empty){
+$("orders").innerText="अभी कोई ऑर्डर नहीं है";
+return;
+}
 
- list.innerText="ऑर्डर लोड हो रहे हैं...";
-
- try{
-
-  const q=query(
-   collection(db,"orders"),
-   where("uid","==",currentUser.uid)
-  );
-
-  const result=await getDocs(q);
-
-  list.innerHTML="";
-
-  if(result.empty){
-   list.innerText="अभी कोई ऑर्डर नहीं है।";
-   return;
-  }
-
-  result.forEach(doc=>{
-
-   const d=doc.data();
-
-   const div=document.createElement("div");
-   div.className="order";
-
-   const title=document.createElement("b");
-   title.textContent=d.productName;
-
-   const details=document.createElement("p");
-   details.textContent=
-    "मात्रा: "+d.quantity+
-    " | कुल: ₹"+d.total+
-    " | स्थिति: "+d.status;
-
-   const timing=document.createElement("p");
-   timing.textContent="Delivery: "+d.deliveryTime;
-
-   div.append(title,details,timing);
-   list.appendChild(div);
-
-  });
-
- }catch(e){
-  list.innerText="Error: "+e.message;
- }
-
+result.forEach(doc=>{
+let d=doc.data();
+let div=document.createElement("div");
+div.className="order";
+let title=document.createElement("b");
+title.textContent=d.productName;
+let detail=document.createElement("p");
+detail.textContent="मात्रा: "+d.quantity+" | कुल: ₹"+d.total;
+let status=document.createElement("p");
+status.textContent="स्थिति: "+d.status+" | "+d.deliveryTime;
+div.append(title,detail,status);
+$("orders").appendChild(div);
+});
+}catch(e){
+$("orders").innerText=e.message;
+}
 };
 
 </script>
