@@ -54,7 +54,7 @@ footer{text-align:center;padding:20px;color:#666}
 <div class="card">
 <h2>आज के उत्पाद और रेट</h2>
 <div id="homePrices"></div>
-<p class="small">बाजार के अनुसार रेट बदल सकते हैं। अंतिम रेट ऑर्डर करते समय दिखेगा।</p>
+<p class="small">बाजार के अनुसार रेट बदल सकते हैं।</p>
 </div>
 <div class="card">
 <h2>आज की छूट</h2>
@@ -114,7 +114,7 @@ footer{text-align:center;padding:20px;color:#666}
 <section id="seller" class="hidden">
 <div class="card">
 <h2>Seller Panel</h2>
-<p class="small">Seller की जानकारी और बिक्री इस डेमो में इसी ब्राउज़र में सेव होगी।</p>
+<p class="small">यह शुरुआती डेमो Seller Panel है।</p>
 <h3>Seller Registration</h3>
 <input id="sName" placeholder="Seller का नाम">
 <input id="sPhone" placeholder="मोबाइल नंबर">
@@ -152,15 +152,17 @@ footer{text-align:center;padding:20px;color:#666}
 <h2>Admin Login</h2>
 <input id="pin" type="password" placeholder="Admin PIN">
 <button class="action" onclick="login()">Login</button>
-<p class="small">Demo PIN: 2468 (इसे सार्वजनिक न करें। यह सुरक्षित लॉगिन नहीं है।)</p>
+<p class="small">Demo PIN: 2468 (यह सुरक्षित लॉगिन नहीं है।)</p>
 </div>
+
 <div id="adminData" class="hidden">
 <div class="card">
 <h2>Market Rate Control</h2>
-<p class="small">बाजार के अनुसार यहाँ रेट बढ़ाएँ या घटाएँ। Save करने पर नए रेट दिखेंगे।</p>
+<p class="small">बाजार के अनुसार रेट बढ़ाएँ या घटाएँ।</p>
 <div id="rateEditor"></div>
 <button class="action" onclick="saveRates()">रेट अपडेट करें</button>
 </div>
+
 <div class="card">
 <h2>Discount Control</h2>
 <label>Discount प्रतिशत (%)</label>
@@ -168,14 +170,17 @@ footer{text-align:center;padding:20px;color:#666}
 <button class="action" onclick="saveDiscount()">Discount अपडेट करें</button>
 <p id="discountMsg"></p>
 </div>
+
 <div class="card">
 <h2>Customer Orders</h2>
 <div id="orders"></div>
 </div>
+
 <div class="card">
 <h2>Subscriptions</h2>
 <div id="subs"></div>
 </div>
+
 <div class="card">
 <h2>Seller और Commission</h2>
 <div id="adminSellers"></div>
@@ -209,6 +214,7 @@ return v?JSON.parse(v):def;
 function saveData(key,value){
 localStorage.setItem(key,JSON.stringify(value));
 }
+
 let products=getData("malvyaProducts",defaultProducts);
 let orders=getData("malvyaOrders",[]);
 let subs=getData("malvyaSubs",[]);
@@ -216,130 +222,248 @@ let sellers=getData("malvyaSellers",[]);
 let sales=getData("malvyaSales",[]);
 let discount=Number(getData("malvyaDiscount",0));
 
+function byId(id){return document.getElementById(id);}
+function money(n){return "₹"+Number(n||0).toFixed(2);}
+function safeText(v){return v===undefined||v===null||v===""?"—":String(v);}
+
 function show(id){
 document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+byId(id).classList.remove("hidden");
 if(id==="home")renderHome();
 if(id==="order"){fillProducts();calculateOrder();}
 if(id==="subscription"){fillProducts();calculateSub();}
 if(id==="seller")renderSeller();
 }
-function money(n){return "₹"+Number(n).toFixed(2);}
+
 function renderHome(){
-document.getElementById("homePrices").innerHTML=products.map(p=>
+byId("homePrices").innerHTML=products.map(p=>
 `<div class="price"><span>${p.name}</span><b>${money(p.price)} / ${p.unit}</b></div>`
 ).join("");
-document.getElementById("homeDiscount").innerText=discount+"% Discount";
+byId("homeDiscount").innerText=discount+"% Discount";
 }
+
 function fillProducts(){
 ["product","subProduct"].forEach(id=>{
-let el=document.getElementById(id);
+let el=byId(id);
 let old=el.value;
-el.innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ${money(p.price)}</option>`).join("");
-if(old!=="")el.value=old;
+el.innerHTML=products.map((p,i)=>
+`<option value="${i}">${p.name} - ${money(p.price)}</option>`
+).join("");
+if(old!==""&&Number(old)<products.length)el.value=old;
 });
 }
+
 function getBill(index,qty){
-let p=products[index];
+let p=products[index]||products[0];
 let total=p.price*qty;
 let off=total*discount/100;
 return {p,total,off,final:total-off};
 }
+
 function calculateOrder(){
-let q=Math.max(0,Number(document.getElementById("qty").value)||0);
-let b=getBill(Number(document.getElementById("product").value)||0,q);
-document.getElementById("bill").innerHTML=
+let q=Math.max(0,Number(byId("qty").value)||0);
+let b=getBill(Number(byId("product").value)||0,q);
+byId("bill").innerHTML=
 `मूल कीमत: ${money(b.total)}<br>Discount: ${money(b.off)} (${discount}%)<hr><h3>कुल बिल: ${money(b.final)}</h3>`;
 }
+
 function placeOrder(){
-let name=cName.value.trim(),phone=cPhone.value.trim(),address=cAddress.value.trim();
-let qty=Number(document.getElementById("qty").value);
-if(!name||!phone||!address||!qty||qty<=0){orderMsg.innerText="कृपया सभी जानकारी सही भरें।";return;}
-let b=getBill(Number(product.value),qty);
-orders.push({name,phone,address,product:b.p.name,qty,price:b.p.price,total:b.total,discount:b.off,final:b.final,payment:payment.value,status:"New",date:new Date().toLocaleString("en-IN")});
+let name=byId("cName").value.trim();
+let phone=byId("cPhone").value.trim();
+let address=byId("cAddress").value.trim();
+let qty=Number(byId("qty").value);
+if(!name||!phone||!address||!qty||qty<=0){
+byId("orderMsg").innerText="कृपया सभी जानकारी सही भरें।";
+return;
+}
+let b=getBill(Number(byId("product").value),qty);
+orders=getData("malvyaOrders",[]);
+orders.push({
+name,phone,address,product:b.p.name,qty,price:b.p.price,
+total:b.total,discount:b.off,final:b.final,
+payment:byId("payment").value,status:"New Order",
+date:new Date().toLocaleString("en-IN")
+});
 saveData("malvyaOrders",orders);
-orderMsg.innerHTML="<span class='success'>ऑर्डर बुक हो गया! धन्यवाद।</span>";
+byId("orderMsg").innerHTML="<span class='success'>ऑर्डर बुक हो गया! धन्यवाद।</span>";
 }
+
 function calculateSub(){
-let q=Math.max(0,Number(subQty.value)||0),days=Number(subDays.value);
-let b=getBill(Number(subProduct.value)||0,q);
+let q=Math.max(0,Number(byId("subQty").value)||0);
+let days=Number(byId("subDays").value);
+let b=getBill(Number(byId("subProduct").value)||0,q);
 let total=b.final*days;
-subBill.innerHTML=`प्रतिदिन बिल: ${money(b.final)}<br>अवधि: ${days} दिन<hr><h3>कुल Subscription: ${money(total)}</h3>`;
+byId("subBill").innerHTML=
+`प्रतिदिन बिल: ${money(b.final)}<br>अवधि: ${days} दिन<hr><h3>कुल Subscription: ${money(total)}</h3>`;
 }
+
 function placeSubscription(){
-let name=subName.value.trim(),phone=subPhone.value.trim(),address=subAddress.value.trim();
-let qty=Number(subQty.value),days=Number(subDays.value);
-if(!name||!phone||!address||!qty||qty<=0){subMsg.innerText="कृपया सभी जानकारी भरें।";return;}
-let b=getBill(Number(subProduct.value),qty);
-subs.push({name,phone,address,product:b.p.name,qty,days,total:b.final*days,status:"Payment Pending",date:new Date().toLocaleString("en-IN")});
-saveData("malvyaSubs",subs);
-subMsg.innerHTML="<span class='success'>Subscription request दर्ज हो गई। Payment Pending है।</span>";
+let name=byId("subName").value.trim();
+let phone=byId("subPhone").value.trim();
+let address=byId("subAddress").value.trim();
+let qty=Number(byId("subQty").value);
+let days=Number(byId("subDays").value);
+if(!name||!phone||!address||!qty||qty<=0){
+byId("subMsg").innerText="कृपया सभी जानकारी भरें।";
+return;
 }
+let b=getBill(Number(byId("subProduct").value),qty);
+subs=getData("malvyaSubs",[]);
+subs.push({
+name,phone,address,product:b.p.name,qty,days,
+total:b.final*days,status:"Payment Pending",
+date:new Date().toLocaleString("en-IN")
+});
+saveData("malvyaSubs",subs);
+byId("subMsg").innerHTML="<span class='success'>Subscription request दर्ज हो गई। Payment Pending है।</span>";
+}
+
 function registerSeller(){
-let name=sName.value.trim(),phone=sPhone.value.trim(),address=sAddress.value.trim(),stock=Number(sStock.value);
-if(!name||!phone||!address||stock<0||sStock.value===""){sellerMsg.innerText="सभी जानकारी भरें।";return;}
-sellers.push({id:Date.now(),name,phone,address,type:sType.value,stock,settlement:sSettlement.value});
+let name=byId("sName").value.trim();
+let phone=byId("sPhone").value.trim();
+let address=byId("sAddress").value.trim();
+let stock=Number(byId("sStock").value);
+if(!name||!phone||!address||byId("sStock").value===""||stock<0){
+byId("sellerMsg").innerText="सभी जानकारी भरें।";
+return;
+}
+sellers=getData("malvyaSellers",[]);
+sellers.push({
+id:Date.now(),name,phone,address,
+type:byId("sType").value,stock,
+settlement:byId("sSettlement").value
+});
 saveData("malvyaSellers",sellers);
-sellerMsg.innerHTML="<span class='success'>Seller registration सेव हो गया।</span>";
+byId("sellerMsg").innerHTML="<span class='success'>Seller registration सेव हो गया।</span>";
 renderSeller();
 }
+
 function renderSeller(){
-sellerSelect.innerHTML=sellers.map(s=>`<option value="${s.id}">${s.name} (${s.type})</option>`).join("");
-let total=sales.reduce((a,s)=>a+s.litres,0);
-let commission=sales.reduce((a,s)=>a+s.commission,0);
-sellerSummary.innerHTML=`<p>कुल दर्ज बिक्री: <b>${total} लीटर</b></p><p>कुल कमीशन: <b>${money(commission)}</b></p><p class="small">कमीशन ₹1 प्रति दर्ज बिक्री लीटर के हिसाब से है।</p>`;
+sellers=getData("malvyaSellers",[]);
+sales=getData("malvyaSales",[]);
+byId("sellerSelect").innerHTML=sellers.map(s=>
+`<option value="${s.id}">${s.name} (${s.type})</option>`
+).join("");
+let total=sales.reduce((a,s)=>a+Number(s.litres||0),0);
+let commission=sales.reduce((a,s)=>a+Number(s.commission||0),0);
+byId("sellerSummary").innerHTML=
+`<p>कुल दर्ज बिक्री: <b>${total} लीटर</b></p>
+<p>कुल कमीशन: <b>${money(commission)}</b></p>
+<p class="small">कमीशन ₹1 प्रति दर्ज बिक्री लीटर के हिसाब से है।`;
 }
+
 function recordSale(){
-let id=Number(sellerSelect.value),litres=Number(soldLitres.value);
+let id=Number(byId("sellerSelect").value);
+let litres=Number(byId("soldLitres").value);
+sellers=getData("malvyaSellers",[]);
+sales=getData("malvyaSales",[]);
 let seller=sellers.find(s=>s.id===id);
-if(!seller||!litres||litres<=0){alert("Seller चुनें और सही बिक्री मात्रा डालें।");return;}
-sales.push({sellerId:id,name:seller.name,litres,commission:litres,date:new Date().toLocaleString("en-IN"),settlement:seller.settlement});
+if(!seller||!litres||litres<=0){
+alert("Seller चुनें और सही बिक्री मात्रा डालें।");
+return;
+}
+sales.push({
+sellerId:id,name:seller.name,litres,
+commission:litres,
+date:new Date().toLocaleString("en-IN"),
+settlement:seller.settlement
+});
 saveData("malvyaSales",sales);
-soldLitres.value="";
+byId("soldLitres").value="";
 renderSeller();
 alert("बिक्री दर्ज हो गई। कमीशन: "+money(litres));
 }
+
 function login(){
-if(document.getElementById("pin").value!=="2468"){alert("गलत PIN");return;}
-adminData.classList.remove("hidden");
+if(byId("pin").value!=="2468"){
+alert("गलत PIN");
+return;
+}
+byId("adminData").classList.remove("hidden");
 renderAdmin();
 }
+
 function renderAdmin(){
-rateEditor.innerHTML=products.map((p,i)=>`
-<label>${p.name} (${p.unit})</label>
-<input type="number" min="0" id="rate${i}" value="${p.price}">
-`).join("");
-discountInput.value=discount;
-orders=document.getData?orders:getData("malvyaOrders",[]);
+products=getData("malvyaProducts",defaultProducts);
+orders=getData("malvyaOrders",[]);
 subs=getData("malvyaSubs",[]);
 sellers=getData("malvyaSellers",[]);
 sales=getData("malvyaSales",[]);
-document.getElementById("orders").innerHTML=orders.length?orders.map((o,i)=>`
-<div class="price"><span><b>${o.name}</b><br>${o.phone}<br>${o.product} × ${o.qty}<br>${o.address}<br>${o.date}<br>Discount: ${money(o.discount||0)}<br>Total: ${money(o.final||o.total)}<br>Status: ${o.status}</span></div>
+discount=Number(getData("malvyaDiscount",0));
+
+byId("rateEditor").innerHTML=products.map((p,i)=>`
+<label>${p.name} (${p.unit})</label>
+<input type="number" min="0" id="rate${i}" value="${p.price}">
+`).join("");
+byId("discountInput").value=discount;
+
+byId("orders").innerHTML=orders.length?orders.map(o=>`
+<div class="price"><span>
+<b>${safeText(o.name)}</b><br>
+${safeText(o.phone)}<br>
+${safeText(o.product)} × ${safeText(o.qty)}<br>
+${safeText(o.address)}<br>
+${safeText(o.date||o.time||"पुराना ऑर्डर")}<br>
+Discount: ${money(o.discount||0)}<br>
+Total: ${money(o.final!==undefined?o.final:o.total)}<br>
+Status: ${safeText(o.status)}
+</span></div>
 `).join(""):"अभी कोई ऑर्डर नहीं।";
-document.getElementById("subs").innerHTML=subs.length?subs.map(s=>
-`<div class="price"><span><b>${s.name}</b><br>${s.phone}<br>${s.product} × ${s.qty} रोज़<br>${s.days} दिन<br>${s.address}<br>Total: ${money(s.total)}<br>${s.status}</span></div>`
-).join(""):"अभी कोई Subscription नहीं।";
-document.getElementById("adminSellers").innerHTML=sellers.length?sellers.map(s=>{
-let sold=sales.filter(x=>x.sellerId===s.id).reduce((a,x)=>a+x.litres,0);
-return `<div class="price"><span><b>${s.name}</b> - ${s.type}<br>Phone: ${s.phone}<br>पता: ${s.address}<br>उपलब्ध दूध: ${s.stock} L<br>बिकी मात्रा: ${sold} L<br>कमीशन: ${money(sold)}<br>Settlement: ${s.settlement}</span></div>`;
+
+byId("subs").innerHTML=subs.length?subs.map(s=>`
+<div class="price"><span>
+<b>${safeText(s.name)}</b><br>
+${safeText(s.phone)}<br>
+${safeText(s.product)} × ${safeText(s.qty)} रोज़<br>
+${safeText(s.days)} दिन<br>
+${safeText(s.address)}<br>
+${safeText(s.date||"पुरानी Subscription")}<br>
+Total: ${money(s.total)}<br>
+${safeText(s.status)}
+</span></div>
+`).join(""):"अभी कोई Subscription नहीं।";
+
+byId("adminSellers").innerHTML=sellers.length?sellers.map(s=>{
+let sold=sales.filter(x=>x.sellerId===s.id)
+.reduce((a,x)=>a+Number(x.litres||0),0);
+return `<div class="price"><span>
+<b>${safeText(s.name)}</b> - ${safeText(s.type)}<br>
+Phone: ${safeText(s.phone)}<br>
+पता: ${safeText(s.address)}<br>
+उपलब्ध दूध: ${safeText(s.stock)} L<br>
+बिकी मात्रा: ${sold} L<br>
+कमीशन: ${money(sold)}<br>
+Settlement: ${safeText(s.settlement)}
+</span></div>`;
 }).join(""):"अभी कोई Seller नहीं।";
 }
+
 function saveRates(){
-products=products.map((p,i)=>({...p,price:Math.max(0,Number(document.getElementById("rate"+i).value)||0)}));
+products=products.map((p,i)=>({
+...p,price:Math.max(0,Number(byId("rate"+i).value)||0)
+}));
 saveData("malvyaProducts",products);
-renderHome();fillProducts();alert("नए Market Rates सेव हो गए।");
+renderHome();
+fillProducts();
+calculateOrder();
+calculateSub();
+alert("नए Market Rates सेव हो गए।");
 }
+
 function saveDiscount(){
-discount=Math.min(100,Math.max(0,Number(discountInput.value)||0));
+discount=Math.min(100,Math.max(0,Number(byId("discountInput").value)||0));
 saveData("malvyaDiscount",discount);
-renderHome();calculateOrder();calculateSub();
-discountMsg.innerText="Discount अपडेट हो गया: "+discount+"%";
+renderHome();
+calculateOrder();
+calculateSub();
+byId("discountMsg").innerText="Discount अपडेट हो गया: "+discount+"%";
 }
+
 function logout(){
-adminData.classList.add("hidden");
-pin.value="";
+byId("adminData").classList.add("hidden");
+byId("pin").value="";
 }
+
 renderHome();
 fillProducts();
 calculateOrder();
